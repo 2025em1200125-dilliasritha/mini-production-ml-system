@@ -1,0 +1,90 @@
+[
+  {
+    "case": "Normal request",
+    "http": 200,
+    "prob": 0.664545,
+    "model": "class-weighted-lightgbm-v1",
+    "fallback": false,
+    "note": ""
+  },
+  {
+    "case": "Missing optional telemetry (null)",
+    "http": 200,
+    "prob": 0.661097,
+    "model": "class-weighted-lightgbm-v1",
+    "fallback": false,
+    "note": ""
+  },
+  {
+    "case": "Unseen categories",
+    "http": 200,
+    "prob": 0.417903,
+    "model": "class-weighted-lightgbm-v1",
+    "fallback": false,
+    "note": ""
+  },
+  {
+    "case": "Extreme outliers",
+    "http": 200,
+    "prob": 0.432905,
+    "model": "class-weighted-lightgbm-v1",
+    "fallback": false,
+    "note": ""
+  },
+  {
+    "case": "Negative tenure (invalid)",
+    "http": 422,
+    "prob": null,
+    "model": null,
+    "fallback": null,
+    "note": "tenure_months: Input should be greater than or equal to 0"
+  },
+  {
+    "case": "Missing required field",
+    "http": 422,
+    "prob": null,
+    "model": null,
+    "fallback": null,
+    "note": "monthly_charges: Field required; region: Field required"
+  },
+  {
+    "case": "Unknown extra field",
+    "http": 422,
+    "prob": null,
+    "model": null,
+    "fallback": null,
+    "note": "coupon: Extra inputs are not permitted"
+  },
+  {
+    "case": "Wrong type (string number)",
+    "http": 422,
+    "prob": null,
+    "model": null,
+    "fallback": null,
+    "note": "support_tickets_30d: Input should be a valid integer, unable to parse string as an integer"
+  },
+  {
+    "case": "Invalid flag value",
+    "http": 422,
+    "prob": null,
+    "model": null,
+    "fallback": null,
+    "note": "auto_pay_enabled: Input should be 0 or 1"
+  },
+  {
+    "case": "Non-JSON body",
+    "http": 422,
+    "prob": null,
+    "model": null,
+    "fallback": null,
+    "note": ""
+  },
+  {
+    "case": "Degraded mode (artifact unavailable)",
+    "http": 200,
+    "prob": 0.52,
+    "model": "heuristic-fallback-v1",
+    "fallback": true,
+    "note": "health=degraded, reason=forced_degraded_mode"
+  }
+]
